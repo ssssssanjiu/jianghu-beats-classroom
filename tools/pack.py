@@ -4,10 +4,11 @@ import json
 import mimetypes
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TYPES = {'.svg': 'image/svg+xml', '.wav': 'audio/wav', '.webp': 'image/webp'}
+TYPES = {'.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.webp': 'image/webp'}
 
 
 def data_uri(path):
@@ -30,7 +31,7 @@ def build():
                 assets[file.relative_to(ROOT).as_posix()] = encoded
 
     def inline_js(match):
-        code = (ROOT / match[1]).read_text(encoding='utf-8')
+        code = (ROOT / urlsplit(match[1]).path).read_text(encoding='utf-8')
         return '<script>\n' + re.sub('</script', lambda _: r'<\/script', code, flags=re.I) + '\n</script>'
 
     def inline_style(match):

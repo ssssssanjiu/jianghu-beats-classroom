@@ -105,16 +105,7 @@
     takes.forEach((take, index) => {
       for (let channel = 0; channel < channels; channel++) {
         const input = take.getChannelData(Math.min(channel, take.numberOfChannels - 1));
-        const start = frames * index;
-        const output = buffer.getChannelData(channel);
-        const length = Math.min(input.length, frames);
-        output.set(input.subarray(0, length), start);
-        // A tiny fade also keeps a cut or untrimmed classroom recording from clicking at the seam.
-        const fade = Math.min(Math.round(context.sampleRate * .002), Math.floor(length/2));
-        for (let n=0; n<fade; n++) {
-          output[start+n] *= n/fade;
-          output[start+length-1-n] *= n/fade;
-        }
+        buffer.getChannelData(channel).set(input.subarray(0, frames), frames * index);
       }
     });
     parts.set(id, {buffer, duration: takes.length * cycleSeconds});
