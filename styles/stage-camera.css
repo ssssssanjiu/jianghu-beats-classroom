@@ -1,0 +1,29 @@
+#entry .invitation-landscape {
+  background-position: center var(--painting-top, 50%);
+  background-size: var(--painting-width, 100%) var(--painting-height, 100%);
+}
+.mix-slots { z-index: 1; }
+.mix-slot { width:min(var(--depth),25svh); }
+.mix-slot:nth-child(1) { --x:12.2%; --y:39%; --depth:14.1%; }
+.mix-slot:nth-child(2) { --x:37.4%; --y:17%; --depth:13.2%; }
+.mix-slot:nth-child(3) { --x:62.6%; --y:17%; --depth:13.2%; }
+.mix-slot:nth-child(4) { --x:87.8%; --y:39%; --depth:14.1%; }
+.mix-slot:nth-child(5) { --x:75.2%; --y:71%; --depth:15.7%; }
+.mix-slot:nth-child(6) { --x:50%; --y:84%; --depth:16.3%; }
+.mix-slot:nth-child(7) { --x:24.8%; --y:71%; --depth:15.7%; }
+
+@media (orientation:landscape) {
+  .mix-slot:nth-child(1) { --x:10.4%; --y:32%; }
+  .mix-slot:nth-child(2) { --x:36.8%; }
+  .mix-slot:nth-child(3) { --x:63.2%; }
+  .mix-slot:nth-child(4) { --x:89.6%; --y:32%; }
+  .mix-slot:nth-child(5) { --x:76.4%; --y:78%; }
+  .mix-slot:nth-child(7) { --x:23.6%; --y:78%; }
+}
+
+@media (orientation:portrait) {
+  .mix-slot:nth-child(1), .mix-slot:nth-child(4) { --depth:20.5%; --y:29%; }
+  .mix-slot:nth-child(2), .mix-slot:nth-child(3) { --depth:19.5%; --y:15%; }
+  .mix-slot:nth-child(5), .mix-slot:nth-child(7) { --depth:22%; --y:72%; }
+  .mix-slot:nth-child(6) { --depth:23%; }
+}

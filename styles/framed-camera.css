@@ -1,0 +1,11 @@
+.mix-stage {
+  background: #d3d8cc var(--stage-art) center var(--painting-top, 50%) /
+    var(--painting-width, 100%) var(--painting-height, 100%) no-repeat;
+}
+.mix-stage .mix-slot {
+  width:min(var(--depth),var(--seat-limit,25svh));
+  /* Pull each footing 10% toward the platform centre, keeping each seat's hit area. */
+  left:calc(5% + var(--x) * .9);
+  top:calc(5% + var(--y) * .9);
+}
+.mix-stage .figure-frame { transform:scale(.7); }

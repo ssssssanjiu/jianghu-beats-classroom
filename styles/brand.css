@@ -1,0 +1,69 @@
+.brand-defs { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.arena-bar .jianghu-brand, #entry h1.jianghu-brand {
+  display:flex; align-items:center; padding:0; margin:0; gap:5px;
+  width:auto; border:0; border-radius:0; background:none; box-shadow:none; line-height:0;
+  color:#173833; pointer-events:none;
+}
+.arena-bar .brand-emblem { width:clamp(40px,3.3vw,58px); }
+.arena-bar .brand-type { width:clamp(98px,8.6vw,152px); }
+/* Secondary seal printed beside the game wordmark. */
+.arena-bar .tournament-plaque {
+  flex:none; display:block; width:clamp(51px,4.7vw,82px); height:auto;
+  margin-inline-start:clamp(2px,.35vw,6px); transform:rotate(-2deg);
+}
+.brand-emblem {
+  flex:none; width:clamp(52px,5.8vw,94px); aspect-ratio:420 / 292;
+  background:var(--brand-emblem) center / contain no-repeat;
+}
+.brand-type {
+  display:block; width:clamp(118px,12.3vw,210px); height:auto; overflow:visible;
+  fill:currentColor; filter:drop-shadow(0 1px 1px #fff3d8c9) drop-shadow(0 0 3px #f9ebcba6);
+}
+#entry h1.jianghu-brand {
+  position:absolute; z-index:1; left:50%;
+  top:max(env(safe-area-inset-top),clamp(18px,7svh,86px)); transform:translateX(-50%);
+  gap:clamp(5px,.7vw,14px);
+}
+#entry .brand-emblem { width:clamp(62px,8.2vw,136px); }
+#entry .brand-type { width:clamp(160px,20vw,330px); }
+#entry .invitation-heading {
+  display:flex; flex-direction:column-reverse; align-items:center;
+  gap:7px; padding:0; background:none; box-shadow:none; border:0;
+  bottom:max(15px,env(safe-area-inset-bottom),3.6svh);
+}
+#entry .invitation-instruction {
+  padding:2px 9px; color:#fff3d9; text-shadow:0 1px 2px #181f1b,0 0 5px #18231d,0 0 8px #18231d;
+  font:600 clamp(12px,.96vw,16px)/1.4 var(--serif); letter-spacing:.09em;
+}
+#entry #launch, #entry #loading {
+  border:1px solid #b1c2b7; border-radius:16px 6px; color:#28473f;
+  background:linear-gradient(155deg,#fffff7 4%,#f4f5eb 62%,#e2eae0);
+  box-shadow:inset 0 2px 1px #fffef9, inset 0 -2px 0 #cfdbcd,0 2px 0 #91a398,0 6px 12px #253a352d;
+}
+#entry #launch {
+  justify-content:center; gap:clamp(14px,1.8vw,27px); padding:9px 23px;
+  width:max-content; min-width:clamp(148px,13vw,215px);
+  font-family:var(--serif); font-size:clamp(17px,1.45vw,23px); font-weight:700;
+}
+#entry #loading { padding:8px 15px; }
+#entry #load-bar { --entry-signal:#517f70; }
+#entry #load-error:not([hidden]) { padding:5px 10px; color:#502d26; background:#f5e4c7; border-radius:3px; }
+@media (hover:hover) {
+  #entry #launch:hover { background:linear-gradient(155deg,#fffffa 4%,#f5faf1 62%,#d9e9dd); }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .brand-emblem { width:42px; }
+  .brand-type { width:106px; }
+  #entry h1.jianghu-brand { top:9px; }
+  #entry .brand-emblem { width:48px; }
+  #entry .brand-type { width:136px; }
+  #entry .invitation-heading { bottom:8px; gap:2px; }
+  #entry #launch { min-height:36px; padding:5px 15px; }
+}
+@media (max-width:520px) and (orientation:portrait) {
+  .arena-bar .jianghu-brand { gap:4px; }
+  .brand-emblem { width:49px; }
+  .brand-type { width:116px; }
+  #entry h1.jianghu-brand { top:max(7svh,env(safe-area-inset-top)); }
+  #entry .invitation-action { justify-items:center; }
+}

@@ -1,0 +1,12 @@
+#studio .mix-rack .mix-tile:disabled { pointer-events:none; }
+#arena-role-tip {
+  position:fixed; z-index:998; pointer-events:none; user-select:none;
+  display:grid; justify-items:center; gap:2px;
+  width:max-content; max-width:calc(100vw - 16px); padding:8px 14px;
+  border-radius:8px; background:#fff; color:#24372d;
+  box-shadow:0 0 0 1px #25392e0f, 0 3px 14px #21332a1c;
+  font:400 12px/1.4 var(--sans,sans-serif); text-align:center;
+}
+#arena-role-tip[hidden] { display:none; }
+#arena-role-tip strong { font:700 15px/1.4 var(--serif,serif); }
+#arena-role-tip span { color:#68726e; }
